@@ -41,6 +41,12 @@ export const siteConfig = {
   location: {
     city: "Colombo",
     country: "Sri Lanka",
+    /**
+     * Shown in the hero readout in place of `country`: based in Colombo, but
+     * open to work from anywhere. `country` is kept separate since it still
+     * describes a location fact (used as-is in the Open Graph image).
+     */
+    reach: "WORLDWIDE",
     /** Rendered verbatim; the primes are typographic, not quote marks. */
     coordinates: "6°55′N / 79°51′E",
     timeZone: "Asia/Colombo",

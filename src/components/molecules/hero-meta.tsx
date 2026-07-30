@@ -35,7 +35,7 @@ export interface HeroMetaProps {
  */
 export function HeroMeta({ startIndex = 0, className }: HeroMetaProps) {
   const { hasEntered } = useStage();
-  const { city, country, coordinates } = siteConfig.location;
+  const { city, reach, coordinates } = siteConfig.location;
 
   return (
     <div
@@ -46,7 +46,7 @@ export function HeroMeta({ startIndex = 0, className }: HeroMetaProps) {
     >
       <StatusBadge />
       <ScrambleText trigger={hasEntered} delay={entranceDelay(startIndex + 1)}>
-        {`${city.toUpperCase()} — ${country.toUpperCase()}`}
+        {`${city.toUpperCase()} — ${reach}`}
       </ScrambleText>
       <ScrambleText trigger={hasEntered} delay={entranceDelay(startIndex + 2)}>
         {coordinates}
