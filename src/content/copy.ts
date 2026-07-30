@@ -9,7 +9,7 @@ import type { DisplayLine } from "./types";
 /** About — the three-line statement and its right-aligned footnote. */
 export const about = {
   lines: [
-    { segments: [{ text: "I build enterprise systems by day —" }] },
+    { segments: [{ text: "I build enterprise systems by day" }] },
     {
       segments: [
         { text: "and " },

@@ -44,7 +44,7 @@ export const projects: readonly Project[] = [
     kicker: "AI RECRUITMENT PLATFORM",
     title: "HIREPULSE AI",
     summary:
-      "AI CV shortlisting, interview scheduling and candidate tracking — recruitment, end to end.",
+      "AI CV shortlisting, interview scheduling and candidate tracking, recruitment, end to end.",
     tags: [
       { label: "REACT" },
       { label: "NODE.JS" },
@@ -60,7 +60,7 @@ export const projects: readonly Project[] = [
     kicker: "ENTERPRISE — WMS · MES",
     title: "MANUFACTURING SYSTEMS",
     summary:
-      "Warehouse & manufacturing execution systems — real-time HMI dashboards and SQL Server KPI engines on the factory floor.",
+      "Warehouse & manufacturing execution systems, real-time HMI dashboards and SQL Server KPI engines on the factory floor.",
     tags: [
       { label: "JAVA" },
       { label: "SPRING BOOT" },
@@ -75,7 +75,7 @@ export const projects: readonly Project[] = [
     kicker: "WEB EXPERIENCE — HOSPITALITY",
     title: "MISTVALE ESTATE",
     summary:
-      "A cinematic hotel & wedding venue site — motion-first storytelling for a misty hillside estate.",
+      "A cinematic hotel & wedding venue site, motion-first storytelling for a misty hillside estate.",
     tags: [
       { label: "VITE" },
       { label: "REACT" },

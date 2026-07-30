@@ -25,7 +25,7 @@ export const disciplines: readonly Discipline[] = [
     id: "wushu",
     index: "01",
     title: "WUSHU",
-    body: "Explosive control. Years of forms and full-contact repetition — economy of motion, no wasted lines.",
+    body: "Explosive control. Years of forms and full-contact repetition, economy of motion, no wasted lines.",
     visual: "arc",
   },
   {
