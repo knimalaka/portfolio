@@ -79,8 +79,7 @@ export const projects: readonly Project[] = [
     tags: [
       { label: "VITE" },
       { label: "REACT" },
-      { label: "TAILWIND" },
-      { label: "GSAP", accent: true },
+      { label: "TAILWIND", accent: true },
     ],
     preview: { kind: "atmosphere", label: "MISTVALE — ATMOSPHERE" },
     surface: "ink",
