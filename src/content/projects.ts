@@ -44,7 +44,7 @@ export const projects: readonly Project[] = [
     kicker: "AI RECRUITMENT PLATFORM",
     title: "HIREPULSE AI",
     summary:
-      "Job posting, AI CV shortlisting, interview scheduling and candidate tracking — recruitment, end to end.",
+      "AI CV shortlisting, interview scheduling and candidate tracking — recruitment, end to end.",
     tags: [
       { label: "REACT" },
       { label: "NODE.JS" },
