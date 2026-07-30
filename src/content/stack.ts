@@ -18,21 +18,14 @@ export interface MarqueeRow {
 export const stackRows: readonly MarqueeRow[] = [
   {
     id: "backend",
-    items: ["JAVA", "SPRING BOOT", "REACT", "NEXT.JS", "NODE.JS", "SQL SERVER"],
+    items: ["POSTGRESQL", "REACT NATIVE", "EXPO", "TAILWIND", "AI / LLM", "N8N", "VB .NET", "VITE"],
     direction: -1,
     speed: 1.3,
     fill: "solid",
   },
   {
     id: "product",
-    items: [
-      "POSTGRESQL",
-      "REACT NATIVE",
-      "EXPO",
-      "TAILWIND",
-      "AI / LLM",
-      "N8N",
-    ],
+    items: ["JAVA", "SPRING BOOT", "REACT", "NEXT.JS", "NODE.JS", "SQL SERVER", ".NET", "MONGODB"],
     direction: 1,
     speed: 1.1,
     fill: "outline",

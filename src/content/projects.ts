@@ -62,9 +62,9 @@ export const projects: readonly Project[] = [
     summary:
       "Warehouse & manufacturing execution systems, real-time HMI dashboards and SQL Server KPI engines on the factory floor.",
     tags: [
-      { label: "JAVA" },
-      { label: "SPRING BOOT" },
-      { label: "SQL SERVER", accent: true },
+      { label: ".NET" },
+      { label: "VB .NET" },
+      { label: "MSSQL", accent: true },
     ],
     preview: { kind: "telemetry", label: "MFG SYSTEMS — TELEMETRY" },
     surface: "ink-soft",
