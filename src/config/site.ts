@@ -65,7 +65,7 @@ export const siteConfig = {
 
   credits: {
     copyright: "© 2026 KAVINDA NIMALAKA",
-    origin: "DESIGNED & BUILT IN SRI LANKA",
+    // origin: "DESIGNED & BUILT IN SRI LANKA",
   },
 } as const;
 
