@@ -29,8 +29,8 @@ export interface SocialLink {
 
 export const siteConfig = {
   name: "Kavinda Nimalaka",
-  /** Nav monogram. The em dash and copyright sign are intentional. */
-  monogram: "KN—©26",
+  /** Nav monogram. The copyright sign is intentional. */
+  monogram: "KN©26",
   role: "Software Engineer & AI Builder",
   discipline: "FULL-STACK DEVELOPER — ENTERPRISE & AI",
   description:
