@@ -32,7 +32,7 @@ export const siteConfig = {
   /** Nav monogram. The copyright sign is intentional. */
   monogram: "KN©26",
   role: "Software Engineer & AI Builder",
-  discipline: "FULL-STACK DEVELOPER — ENTERPRISE & AI",
+  discipline: "WEB, MOBILE & DESKTOP DEVELOPER — ENTERPRISE & AI",
   description:
     "Kavinda Nimalaka is a full-stack software engineer in Colombo, Sri Lanka, building enterprise systems in Java and Spring Boot and AI products with React and LLM pipelines.",
   email: "kavindanimalaka97@gmail.com",
