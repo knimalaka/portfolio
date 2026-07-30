@@ -20,7 +20,7 @@ export const about = {
     { segments: [{ text: "Engineer. Martial artist. Violinist." }] },
   ] satisfies readonly DisplayLine[],
   footnote:
-    "Full-stack from database to deploy: Java & Spring Boot cores, React fronts, LLM pipelines. Based in Sri Lanka, shipping worldwide.",
+    "Full-stack from database to deploy: .NET & Java cores, React & Next.js fronts, SQL & NoSQL data, LLM pipelines. Based in Sri Lanka, shipping worldwide.",
 } as const;
 
 /** Beyond Code — the inverted section's headline and standfirst. */
