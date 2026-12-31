@@ -1,4 +1,4 @@
-import type { DisplayLine } from "./types";
+import type { DisplayLine, TextSegment } from "./types";
 
 /**
  * Long-form copy for the About and Beyond Code sections, plus the two
@@ -17,24 +17,25 @@ export const about = {
         { text: " by passion." },
       ],
     },
-    { segments: [{ text: "Engineer. Martial artist. Violinist." }] },
+    { segments: [{ text: "From factory floors to banking." }] },
   ] satisfies readonly DisplayLine[],
   footnote:
     "Full-stack from database to deploy: .NET & Java cores, React & Next.js fronts, SQL & NoSQL data, LLM pipelines. Based in Sri Lanka, shipping worldwide.",
 } as const;
 
-/** Beyond Code — the inverted section's headline and standfirst. */
+/** Beyond Code — a short background note, not a headline act. */
 export const beyond = {
-  lines: [
-    { segments: [{ text: "DISCIPLINE," }], fill: "solid" },
-    { segments: [{ text: "PRESSURE &" }], fill: "outline" },
+  headline: "Where the discipline comes from.",
+  body: [
+    { text: "Wushu", highlight: true },
+    { text: ", " },
+    { text: "wrestling", highlight: true },
+    { text: " and " },
+    { text: "violin", highlight: true },
     {
-      segments: [{ text: "PRECISION" }, { text: ".", accent: true }],
-      fill: "solid",
+      text: " filled my school and university years. They still inspire how I build software: stay calm under pressure, and practice until it is precise.",
     },
-  ] satisfies readonly DisplayLine[],
-  standfirst:
-    "Off the keyboard: wushu, wrestling, violin. The same three things that make good software.",
+  ] satisfies readonly TextSegment[],
 } as const;
 
 /** Contact — the oversized mailto link. */
@@ -54,5 +55,5 @@ export const preloaderWords: readonly { text: string; fill: "solid" | "outline" 
 ] as const;
 
 export const preloader = {
-  credit: "©2026 — COLOMBO, LK",
+  credit: (year: number) => `©${year} — COLOMBO, LK`,
 } as const;

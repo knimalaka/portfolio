@@ -1,5 +1,5 @@
 /**
- * Selected work — the three sticky-stacking cards.
+ * Selected work — the sticky-stacking cards.
  */
 
 /**
@@ -7,9 +7,11 @@
  *
  * - `graph`      — a force-directed candidate graph with propagating pulses
  * - `telemetry`  — a scrolling factory log beside a live KPI bar chart
- * - `atmosphere` — parallax ridgelines behind a low sun
+ * - `builder`    — content blocks dropping into a page layout
+ * - `ledger`     — transfers crossing between accounts
+ * - `feed`       — a rising feed of posts with reactions
  */
-export type PreviewKind = "graph" | "telemetry" | "atmosphere";
+export type PreviewKind = "graph" | "telemetry" | "builder" | "ledger" | "feed";
 
 /** Background shade for a card, so consecutive cards separate as they stack. */
 export type CardSurface = "ink" | "ink-soft";
@@ -44,11 +46,12 @@ export const projects: readonly Project[] = [
     kicker: "AI RECRUITMENT PLATFORM",
     title: "HIREPULSE AI",
     summary:
-      "AI CV shortlisting, interview scheduling and candidate tracking, recruitment, end to end.",
+      "AI CV shortlisting, interview scheduling and candidate tracking, with a chatbot integrated into Microsoft Teams.",
     tags: [
       { label: "REACT" },
       { label: "NODE.JS" },
       { label: "POSTGRESQL" },
+      { label: "MS TEAMS" },
       { label: "LLM", accent: true },
     ],
     preview: { kind: "graph", label: "HIREPULSE AI — LIVE GRAPH" },
@@ -60,31 +63,66 @@ export const projects: readonly Project[] = [
     kicker: "ENTERPRISE — WMS · MES",
     title: "MANUFACTURING SYSTEMS",
     summary:
-      "Warehouse & manufacturing execution systems, real-time HMI dashboards and SQL Server KPI engines on the factory floor.",
+      "Warehouse & manufacturing execution systems, integrated with HMIs, PLCs and SAP, plus SQL Server KPI engines on the factory floor.",
     tags: [
       { label: ".NET" },
       { label: "VB .NET" },
       { label: "MSSQL", accent: true },
+      { label: "HMI" },
+      { label: "PLC" },
+      { label: "SAP" },
     ],
     preview: { kind: "telemetry", label: "MFG SYSTEMS — TELEMETRY" },
     surface: "ink-soft",
   },
   {
-    id: "mistvale",
+    id: "cms",
     index: "03",
-    kicker: "WEB EXPERIENCE — HOSPITALITY",
-    title: "MISTVALE ESTATE",
+    kicker: "WEB PLATFORM — CONTENT MANAGEMENT",
+    title: "CUSTOMIZED CMS",
     summary:
-      "A cinematic hotel & wedding venue site, motion-first storytelling for a misty hillside estate.",
+      "A content management system built to fit the business, a Next.js front end on a Java and MySQL core.",
     tags: [
-      { label: "VITE" },
-      { label: "REACT" },
-      { label: "TAILWIND", accent: true },
+      { label: "NEXT.JS", accent: true },
+      { label: "JAVA" },
+      { label: "MYSQL" },
     ],
-    preview: { kind: "atmosphere", label: "MISTVALE — ATMOSPHERE" },
+    preview: { kind: "builder", label: "CMS — PAGE BUILDER" },
+    surface: "ink",
+  },
+  {
+    id: "banking",
+    index: "04",
+    kicker: "FINTECH — BANKING",
+    title: "DIGITAL BANKING SYSTEMS",
+    summary:
+      "Digital banking systems, Next.js interfaces over Java and Spring Boot services, backed by MySQL and Oracle.",
+    tags: [
+      { label: "NEXT.JS" },
+      { label: "JAVA" },
+      { label: "SPRING BOOT", accent: true },
+      { label: "MYSQL" },
+      { label: "ORACLE" },
+    ],
+    preview: { kind: "ledger", label: "BANKING — TRANSFERS" },
+    surface: "ink-soft",
+  },
+  {
+    id: "social",
+    index: "05",
+    kicker: "WEB PLATFORM — SOCIAL",
+    title: "SOCIAL MEDIA PLATFORM",
+    summary:
+      "Social media platform development, from the Next.js front end to the Java services and MySQL data behind it.",
+    tags: [
+      { label: "NEXT.JS", accent: true },
+      { label: "JAVA" },
+      { label: "MYSQL" },
+    ],
+    preview: { kind: "feed", label: "SOCIAL — LIVE FEED" },
     surface: "ink",
   },
 ] as const;
 
-/** Caption for the work section header: "FEATURED — 03", counted up on reveal. */
+/** Caption for the work section header: "FEATURED — 05", counted up on reveal. */
 export const featuredCount = projects.length;

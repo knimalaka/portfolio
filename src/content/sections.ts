@@ -10,13 +10,13 @@ export const sections = {
     id: "about",
     index: "001",
     label: "ABOUT",
-    caption: "ENGINEER · MARTIAL ARTIST · VIOLINIST",
+    caption: "SOFTWARE ENGINEER · AI BUILDER",
   },
   work: {
     id: "work",
     index: "002",
     label: "SELECTED WORK",
-    // Renders its own caption: a "FEATURED — 03" counter.
+    // Renders its own caption: a "FEATURED — 05" counter.
   },
   stack: {
     id: "stack",
@@ -28,7 +28,7 @@ export const sections = {
     id: "beyond",
     index: "004",
     label: "BEYOND CODE",
-    caption: "DISCIPLINE · PRESSURE · PRECISION",
+    caption: "SCHOOL & UNIVERSITY YEARS",
   },
   contact: {
     id: "contact",

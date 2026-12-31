@@ -54,6 +54,18 @@ async function waitForEntrance(page: Page): Promise<void> {
   await page.waitForTimeout(1500);
 }
 
+/**
+ * Scrolls until the given work card is pinned and uncovered. The cards are
+ * sticky, so scrolling the section or card "into view" can land with a later
+ * card already on top of the one wanted.
+ */
+async function scrollToCard(page: Page, index: number): Promise<void> {
+  await page.locator("#work > header").evaluate((header, i) => {
+    const firstCardTop = header.getBoundingClientRect().bottom + window.scrollY;
+    window.scrollTo({ top: firstCardTop + i * window.innerHeight, behavior: "instant" });
+  }, index);
+}
+
 test.describe("pointer interactions (desktop only)", () => {
   // Serialised deliberately: every test here drives the same single-page app
   // against a real dev server, and running them concurrently multiplies
@@ -108,7 +120,7 @@ test.describe("pointer interactions (desktop only)", () => {
     );
 
     // Work card content block: `data-cursor="view"`.
-    await page.locator("#work").scrollIntoViewIfNeeded();
+    await scrollToCard(page, 0);
     await page.waitForTimeout(300); // let the sticky stack settle
     const card = page.locator('[data-cursor="view"]').first();
     await card.hover();
@@ -126,7 +138,7 @@ test.describe("pointer interactions (desktop only)", () => {
     // Footer background: `data-cursor="arrow"` on the landmark, hovering a
     // plain span (not a link) inside it.
     await page.locator("#contact").scrollIntoViewIfNeeded();
-    const copyright = page.getByText(siteConfig.credits.copyright, { exact: true });
+    const copyright = page.getByText(siteConfig.credits.copyright(new Date().getFullYear()), { exact: true });
     await copyright.hover();
     await expect
       .poll(
@@ -188,10 +200,11 @@ test.describe("pointer interactions (desktop only)", () => {
       .poll(() => panel.evaluate((el) => Number.parseFloat(getComputedStyle(el).opacity)))
       .toBeLessThan(0.05);
 
-    await page.locator("#work").scrollIntoViewIfNeeded();
+    await scrollToCard(page, 0);
     await page.waitForTimeout(300);
 
-    for (const project of projects) {
+    for (const [index, project] of projects.entries()) {
+      await scrollToCard(page, index);
       const card = page.locator(`[data-preview="${project.preview.kind}"]`);
       await card.hover();
 
@@ -242,7 +255,7 @@ test.describe("pointer interactions (desktop only)", () => {
     expect(viewport).not.toBeNull();
     const rightLimit = viewport!.width - 356; // RIGHT_MARGIN, design lines 671-679
 
-    await page.locator("#work").scrollIntoViewIfNeeded();
+    await scrollToCard(page, 0);
     await page.waitForTimeout(300);
 
     const card = page.locator('[data-cursor="view"]').first();
@@ -360,6 +373,35 @@ test.describe("pointer interactions (desktop only)", () => {
       .toBeLessThan(0.5);
   });
 
+  test("social pills never overlap, wherever the pointer sits among them", async ({
+    page,
+  }) => {
+    await page.locator("#contact").scrollIntoViewIfNeeded();
+
+    const pills = page.locator("#contact .flex.flex-wrap.gap-3 a");
+    const rects = () =>
+      pills.evaluateAll((els) =>
+        els.map((el) => {
+          const { left, right, top, bottom } = el.getBoundingClientRect();
+          return { left, right, top, bottom };
+        }),
+      );
+    const rest = await rects();
+    const y = (rest[0].top + rest[0].bottom) / 2;
+
+    for (let x = rest[0].left; x <= rest[rest.length - 1].right; x += 20) {
+      await page.mouse.move(x, y + 15);
+      // Sampled while the springs are still moving, not only once settled.
+      for (let sample = 0; sample < 3; sample++) {
+        const now = await rects();
+        for (let i = 1; i < now.length; i++) {
+          expect(now[i].left, `pointer at x=${x}`).toBeGreaterThan(now[i - 1].right);
+        }
+        await page.waitForTimeout(40);
+      }
+    }
+  });
+
   // -------------------------------------------------------------------------
   // 6. "LET'S TALK" fill
   // -------------------------------------------------------------------------
@@ -420,7 +462,7 @@ test.describe("pointer interactions (desktop only)", () => {
     // The concrete destinations the design brief asked to pin down.
     await expect(page.locator("#contact a", { hasText: "EMAIL" })).toHaveAttribute(
       "href",
-      "mailto:kavindanimalaka97@gmail.com",
+      "mailto:kavinda@kavindanimalaka.com",
     );
     await expect(page.locator("#contact a", { hasText: "LINKEDIN" })).toHaveAttribute(
       "href",
@@ -431,4 +473,20 @@ test.describe("pointer interactions (desktop only)", () => {
       "https://github.com/knimalaka",
     );
   });
+});
+
+test("the copyright year and monogram follow the visitor's clock, not the build", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+
+  await page.clock.setFixedTime(new Date("2031-06-15T12:00:00Z"));
+  await page.goto("/");
+
+  await expect(page.locator("#contact")).toContainText(siteConfig.credits.copyright(2031));
+  await expect(page.locator('nav a[href="#top"]')).toContainText("KN©31");
+  expect(errors.filter((text) => /hydrat/i.test(text))).toEqual([]);
 });

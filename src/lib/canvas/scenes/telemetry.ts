@@ -13,7 +13,7 @@ const ACCENT = "#FF4D00";
 /** `--color-live` at 0.85, the terminal's normal-status green. */
 const LIVE = "rgba(61,220,132,0.85)";
 
-const SOURCES = ["PLC-02", "WMS-CORE", "MES", "HMI-04", "KPI-ENG", "SCADA", "LINE-7"];
+const SOURCES = ["PLC-02", "WMS-CORE", "MES", "HMI-04", "KPI-ENG", "SCADA", "SAP", "LINE-7"];
 const STATUSES = ["OK", "SYNC", "POLL", "ACK", "RUN", "COMMIT"];
 const UNITS = ["%", "ms", "/s"];
 

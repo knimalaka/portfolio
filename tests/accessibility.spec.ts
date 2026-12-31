@@ -145,7 +145,7 @@ test.describe("accessibility", () => {
     const ordinalText = await readAccessibleText(aboutOrdinal, calm);
     expect(ordinalText).toBe(`${sections.about.index} / ${sections.about.label}`);
 
-    // The work counter settles at "03" (featuredCount, zero-padded to 2).
+    // The work counter settles at featuredCount, zero-padded to 2.
     const counter = page.locator("#work header span.text-accent");
     const counterText = await readAccessibleText(counter, calm);
     expect(counterText).toBe(String(featuredCount).padStart(2, "0"));
@@ -160,12 +160,12 @@ test.describe("accessibility", () => {
   }, testInfo) => {
     await expect(page.locator("img")).toHaveCount(0);
 
-    // Scoped to the app's own decorative graphics — the hero's asterisk and
-    // the wushu arc — rather than a blanket `svg` selector: a Next.js dev-mode
+    // Scoped to the app's own decorative graphics — the hero's asterisk
+    // — rather than a blanket `svg` selector: a Next.js dev-mode
     // indicator (verified absent from production, per the task brief) also
     // paints an unrelated svg, and asserting on it either way is out of scope.
-    const decorativeSvgs = page.locator("header#top svg, #beyond svg");
-    await expect(decorativeSvgs).toHaveCount(2);
+    const decorativeSvgs = page.locator("header#top svg");
+    await expect(decorativeSvgs).toHaveCount(1);
 
     // The hero grid always renders; the hover preview's canvas only mounts
     // for a fine pointer under full motion (`PreviewPanel` returns `null`
@@ -208,11 +208,11 @@ test.describe("accessibility", () => {
     // The oversized index watermark behind each sticky work card — matched by
     // its literal `text-[42vh]` class (unique in the codebase, see
     // work-section.tsx) rather than by its text content, which a project's
-    // small mono ordinal and the "FEATURED — 03" counter also happen to share
+    // small mono ordinal and the "FEATURED — 05" counter also happen to share
     // (both are also `aria-hidden` two-digit strings, but are not the
     // watermark).
     const watermarks = page.locator('#work [class*="42vh"]');
-    await expect(watermarks).toHaveCount(3);
+    await expect(watermarks).toHaveCount(featuredCount);
     expect(await isHidden(watermarks)).toBe(true);
   });
 
@@ -285,8 +285,8 @@ test.describe("accessibility", () => {
     // direct child of the `h2`, and `RevealLine`'s moving `Tag` is a direct
     // child of that wrapper; a plain descendant selector would also catch
     // `SegmentText`'s per-run spans nested a level deeper.
-    const beyondLines = page.locator("#beyond h2 > span > span");
-    await expect(beyondLines).toHaveCount(3);
+    const beyondLines = page.locator("#beyond h2");
+    await expect(beyondLines).toHaveCount(1);
     const transforms = await beyondLines.evaluateAll((elements) =>
       elements.map((el) => getComputedStyle(el).transform),
     );

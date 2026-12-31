@@ -68,7 +68,6 @@ Nothing below needs a component change:
 | Availability pill     | `siteConfig.availability`    |
 | Navigation            | `navLinks` in the same file  |
 | Projects and previews | `src/content/projects.ts`    |
-| Beyond Code cards     | `src/content/disciplines.ts` |
 | Tech-stack marquees   | `src/content/stack.ts`       |
 | Hero headline         | `src/content/hero.ts`        |
 | About / Beyond prose  | `src/content/copy.ts`        |

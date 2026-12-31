@@ -478,7 +478,7 @@ test("a section's reveal fires once and holds its settled position", async ({
 
   // RevealLine defaults to `distance="115%"` (BeyondSection passes none), so
   // before the reveal each line sits translated well below its clip box.
-  const lines = page.locator("#beyond h2 .text-display-beyond");
+  const lines = page.locator("#beyond h2");
   const lineCount = await lines.count();
   expect(lineCount).toBeGreaterThan(0);
 

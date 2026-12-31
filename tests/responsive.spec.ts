@@ -74,9 +74,8 @@ const TEXT_SELECTORS: readonly string[] = [
   "#work header h2",
   "#work [data-preview] h3", // project titles
   "#work [data-preview] p", // project summaries
-  "#beyond h2 > span", // Beyond Code's three RevealLine clip boxes
+  "#beyond h2",
   "#beyond p",
-  "#beyond h3", // discipline card titles
   'a[href^="mailto"] span.block', // the "LET'S TALK" mailto
   "#contact span",
 ];
@@ -282,32 +281,6 @@ test("nav stays on one row at 375px and wraps without dropping links at 320px", 
     .locator('nav[aria-label="Primary"]')
     .evaluate((el) => el.getBoundingClientRect().right);
   expect(navRight).toBeLessThanOrEqual(321);
-});
-
-test("Beyond Code grid is a single column at 320px and multi-column at 1280px", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await waitForEntrance(page);
-
-  const grid = page.locator("#beyond .grid");
-  const gutter = 24; // `px-gutter` token (ARCHITECTURE.md "Rhythm")
-
-  await resize(page, 320, 568);
-  const at320 = await grid.evaluate((el) => ({
-    columns: getComputedStyle(el).gridTemplateColumns.split(" ").filter(Boolean).length,
-    width: el.getBoundingClientRect().width,
-  }));
-  expect(at320.columns, "grid-template-columns at 320px").toBe(1);
-  // A bare `290px` track would overflow a 320px viewport; the column must
-  // instead fit inside the section's own gutters.
-  expect(at320.width).toBeLessThanOrEqual(320 - 2 * gutter + 1);
-
-  await resize(page, 1280, 800);
-  const columnsAt1280 = await grid.evaluate(
-    (el) => getComputedStyle(el).gridTemplateColumns.split(" ").filter(Boolean).length,
-  );
-  expect(columnsAt1280, "grid-template-columns at 1280px").toBeGreaterThan(1);
 });
 
 test("sticky work card content fits inside the card at small viewports", async ({ page }) => {

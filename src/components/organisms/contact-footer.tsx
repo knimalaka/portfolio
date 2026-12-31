@@ -10,6 +10,7 @@ import { siteConfig, socialLinks } from "@/config/site";
 import { contact } from "@/content/copy";
 import { sections } from "@/content/sections";
 import { contactMarquee } from "@/content/stack";
+import { useCurrentYear } from "@/hooks/use-current-year";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { RevealSection } from "@/lib/motion";
 import { cn } from "@/lib/utils/cn";
@@ -31,6 +32,7 @@ export interface ContactFooterProps {
  */
 export function ContactFooter({ className }: ContactFooterProps) {
   const onBackToTop = useSmoothScroll();
+  const year = useCurrentYear();
 
   return (
     <RevealSection
@@ -78,8 +80,7 @@ export function ContactFooter({ className }: ContactFooterProps) {
       />
 
       <div className="flex flex-wrap justify-between gap-3.5 border-t border-bone/12 px-gutter py-[18px] font-mono text-mono-xs tracking-[0.1em] text-dim">
-        <span>{siteConfig.credits.copyright}</span>
-        <span>{siteConfig.credits.origin}</span>
+        <span>{siteConfig.credits.copyright(year)}</span>
         {/* Design lines 244 and 468: this is a `[data-scr-h]`, scrambling on
             hover only — the entrance run at line 364 is scoped to the nav — so
             the trigger stays closed for the lifetime of the page. */}

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { preloader, preloaderWords } from "@/content/copy";
+import { useCurrentYear } from "@/hooks/use-current-year";
 import { useFrame, useStage } from "@/lib/motion";
 import { cn } from "@/lib/utils/cn";
 
@@ -75,6 +76,7 @@ export function Preloader({ className }: PreloaderProps) {
 
 function PreloaderOverlay({ className }: PreloaderProps) {
   const { onEntered } = useStage();
+  const year = useCurrentYear();
 
   const counterRef = useRef<HTMLDivElement>(null);
   /** `null` while idle, the run's start timestamp while the counter is live. */
@@ -188,7 +190,7 @@ function PreloaderOverlay({ className }: PreloaderProps) {
       </div>
 
       <div className="absolute bottom-[22px] left-6 font-mono text-mono-sm tracking-[0.1em] text-dim">
-        {preloader.credit}
+        {preloader.credit(year)}
       </div>
       {/* Digits change every frame; announcing them would be noise. */}
       <div
