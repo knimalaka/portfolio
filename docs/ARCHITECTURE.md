@@ -30,8 +30,7 @@ src/
 - A molecule may import atoms. An organism may import molecules and atoms.
 - Nothing imports downward (an atom never imports an organism) and nothing
   imports sideways within a layer, with one exception: molecules under
-  `molecules/` may compose each other where the pairing is intrinsic
-  (`DisciplineCard` owns a `DisciplineVisual`).
+  `molecules/` may compose each other where the pairing is intrinsic.
 - **No barrel files under `components/`.** Import by full path —
   `@/components/atoms/mono-label` — so parallel work never contends over a
   shared `index.ts`. `lib/motion` does have a barrel; use it.
@@ -67,7 +66,6 @@ keyframe in a component.
 | `muted`        | `#8a877f` | mono chrome on ink                        |
 | `muted-strong` | `#a5a29a` | project summaries on ink                  |
 | `dim`          | `#55524b` | footer chrome; mono chrome on bone        |
-| `dim-strong`   | `#3f3d38` | body copy on bone                         |
 
 Alpha comes from the slash modifier: `border-bone/8`, `text-bone/45`,
 `bg-accent/60`. Design values map as `0.05→/5`, `0.08→/8`, `0.12→/12`,
@@ -82,7 +80,7 @@ Mono). Sizes carry their line-height:
 `text-mono-base` 13px · `text-body-lead` fluid 15→18 ·
 `text-heading-about` fluid 30→68 · `text-display-hero` 46→215 ·
 `text-display-section` 64→190 · `text-display-project` 48→150 ·
-`text-display-beyond` 52→160 · `text-display-talk` 58→230 ·
+`text-display-talk` 58→230 ·
 `text-display-card` 36→56 · `text-display-letter` 40→116 ·
 `text-marquee-sm` 44→110 · `text-marquee-lg` 64→180 · `text-counter` 44→110
 
@@ -99,10 +97,8 @@ Tracking: `tracking-label` (0.12em, section headers) and `tracking-chrome`
 - `text-outline` — hollow display type. Override with
   `[--outline-width:1px]` and `[--outline-color:var(--color-ink)]`.
   Defaults: 1.5px, bone.
-- `fill-up` + `hover:fill-up-active` — the bottom-up orange wipe.
 - Easing: `ease-out-expo`, `ease-in-out-expo`, `ease-in-out-quart`.
-- Ambient animation: `animate-pulse-dot`, `animate-blink`, `animate-string`,
-  `animate-trace`, `animate-grapple-a`, `animate-grapple-b`.
+- Ambient animation: `animate-pulse-dot`, `animate-blink`.
 
 ## Motion runtime (`@/lib/motion`)
 
@@ -158,7 +154,7 @@ opt in declaratively:
 - `data-cursor="view" | "arrow" | "link"` — declares a cursor zone. Links and
   buttons resolve to `link` automatically; a `data-cursor` on the link itself
   overrides.
-- `data-preview="graph|telemetry|atmosphere"` plus
+- `data-preview="graph|telemetry|builder|ledger|feed"` plus
   `data-preview-label="HIREPULSE AI — LIVE GRAPH"` — asks for the canvas
   preview panel.
 
@@ -184,19 +180,16 @@ scale, colour, tracking, padding, borders and section heights match. Four
 differences are deliberate and are listed here so they are not "fixed" later.
 
 **Box model.** The design ships no CSS reset, so it renders as `content-box`;
-Tailwind's preflight applies `border-box`. Two elements declare both a padding
-and a height, so they resolve differently:
+Tailwind's preflight applies `border-box`. One element declares both a padding
+and a height, so it resolves differently:
 
 | Element          | Declared                 | Original renders | Here |
 | ---------------- | ------------------------ | ---------------- | ---- |
 | Hero             | `min-height:100vh` + 118px padding | 100vh + 118px | exactly 100svh |
-| Discipline card  | `min-height:420px` + 28px padding  | 476px         | 420px |
 
-Keeping `border-box` is the right call in both cases. The hero's extra 118px
+Keeping `border-box` is the right call. The hero's extra 118px
 pushed its bottom rule — including the "SCROLL ↓" prompt — below the fold, which
-defeats the prompt and worsens on a short screen. The card honours the 420px the
-design actually asks for. Reproducing the old numbers would mean hard-coding a
-box-model accident that reads as a mistake next to the design's own `420px`.
+defeats the prompt and worsens on a short screen.
 
 **Mono leading.** Tailwind's preflight sets `line-height: 1.5` on the root; the
 unreset design inherits `normal`. Left alone this added ~2px to every mono label
@@ -229,8 +222,6 @@ Where mobile needed a decision:
   106px when it needs 150px.
 - The hero asterisk drops to `30vh` below `sm`. It and the meta readout are both
   pinned top-right, and at 375px they overlap at the design's `20vh`.
-- Grid tracks use `minmax(min(290px,100%),1fr)`. A bare `290px` overflows
-  viewports under ~340px.
 - Marquee item padding has a px floor (`px-3 sm:px-[1.4vw]`); `1.4vw` collapses
   to ~5px on a phone and crowds the words.
 - Spacing and gaps scale down at small widths; the type scale never does — the

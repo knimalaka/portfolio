@@ -10,6 +10,13 @@ const RADIUS = 130;
 /** Inside the radius the element aims a third of the way to the pointer. */
 const PULL = 0.34;
 
+/**
+ * The furthest the element may stray from rest on either axis. Neighbouring
+ * pills sit 12px apart and can lean towards each other at the same time, so
+ * anything under half that gap guarantees they never touch.
+ */
+const MAX_OFFSET = 5;
+
 /** Critically-ish damped spring: 0.13 towards the target, 0.78 of the velocity kept. */
 const STIFFNESS = 0.13;
 const DAMPING = 0.78;
@@ -21,6 +28,9 @@ const DAMPING = 0.78;
  */
 const REST_EPSILON = 0.05;
 const SETTLE_EPSILON = 0.1;
+
+const clampOffset = (value: number) =>
+  Math.max(-MAX_OFFSET, Math.min(MAX_OFFSET, value));
 
 /**
  * Pulls an element towards a nearby pointer with a springy follow.
@@ -52,8 +62,8 @@ export function useMagnetic<
     const dy = frame.pointerY - (box.top + box.height / 2);
     const near = Math.hypot(dx, dy) < RADIUS;
 
-    const targetX = near ? dx * PULL : 0;
-    const targetY = near ? dy * PULL : 0;
+    const targetX = near ? clampOffset(dx * PULL) : 0;
+    const targetY = near ? clampOffset(dy * PULL) : 0;
 
     const v = velocity.current;
     const o = offset.current;
@@ -61,8 +71,9 @@ export function useMagnetic<
     v.y += (targetY - o.y) * STIFFNESS;
     v.x *= DAMPING;
     v.y *= DAMPING;
-    o.x += v.x;
-    o.y += v.y;
+    // Clamped again here: the spring overshoots its target.
+    o.x = clampOffset(o.x + v.x);
+    o.y = clampOffset(o.y + v.y);
 
     if (
       Math.abs(o.x) > REST_EPSILON ||

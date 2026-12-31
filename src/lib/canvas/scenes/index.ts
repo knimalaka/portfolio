@@ -11,14 +11,18 @@
  */
 
 import type { SceneFactory } from "../types";
-import { createAtmosphereScene } from "./atmosphere";
+import { createBuilderScene } from "./builder";
+import { createFeedScene } from "./feed";
 import { createGraphScene } from "./graph";
+import { createLedgerScene } from "./ledger";
 import { createTelemetryScene } from "./telemetry";
 
 const registry: Record<string, SceneFactory> = {
   graph: createGraphScene,
   telemetry: createTelemetryScene,
-  atmosphere: createAtmosphereScene,
+  builder: createBuilderScene,
+  ledger: createLedgerScene,
+  feed: createFeedScene,
 };
 
 export const sceneRegistry: Readonly<Record<string, SceneFactory>> = registry;
@@ -30,4 +34,10 @@ export function getSceneFactory(kind: string | null | undefined): SceneFactory |
   return Object.hasOwn(registry, kind) ? registry[kind] : undefined;
 }
 
-export { createAtmosphereScene, createGraphScene, createTelemetryScene };
+export {
+  createBuilderScene,
+  createFeedScene,
+  createGraphScene,
+  createLedgerScene,
+  createTelemetryScene,
+};

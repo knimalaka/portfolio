@@ -9,11 +9,13 @@
 
 /**
  * A run of text inside a line. `accent` lifts the run to the orange accent
- * colour; everything else inherits from the line.
+ * colour; `highlight` sets it in ink on an accent block, like a marker pen.
+ * Everything else inherits from the line.
  */
 export interface TextSegment {
   text: string;
   accent?: boolean;
+  highlight?: boolean;
 }
 
 /**

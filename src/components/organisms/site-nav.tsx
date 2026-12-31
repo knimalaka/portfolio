@@ -2,6 +2,7 @@
 
 import { NavLink } from "@/components/molecules/nav-link";
 import { navLinks, siteConfig } from "@/config/site";
+import { useCurrentYear } from "@/hooks/use-current-year";
 import { useStage } from "@/lib/motion";
 import { cn } from "@/lib/utils/cn";
 
@@ -36,6 +37,7 @@ export interface SiteNavProps {
  */
 export function SiteNav({ className }: SiteNavProps) {
   const { hasEntered, isInstant } = useStage();
+  const year = useCurrentYear();
 
   return (
     <nav
@@ -54,7 +56,7 @@ export function SiteNav({ className }: SiteNavProps) {
           across two lines once the bar runs short of room. */}
       <NavLink
         href="#top"
-        label={siteConfig.monogram}
+        label={siteConfig.monogram(year)}
         index={MONOGRAM_INDEX}
         variant="monogram"
         className="whitespace-nowrap"

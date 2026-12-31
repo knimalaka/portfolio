@@ -78,7 +78,7 @@ export interface WorkSectionProps {
  *
  * The section is deliberately *not* a `RevealSection`. The header and each card
  * are their own reveal groups, so a card's copy plays as that card arrives
- * rather than all three having fired long before the reader reaches them.
+ * rather than all of them having fired long before the reader reaches them.
  *
  * Each card pins at `top:0` and is covered by the next; `useStickyStack` reads
  * the following card's position to shrink and dim the one behind it. Neither the

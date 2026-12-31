@@ -29,14 +29,13 @@ export interface SocialLink {
 
 export const siteConfig = {
   name: "Kavinda Nimalaka",
-  /** Nav monogram. The copyright sign is intentional. */
-  monogram: "KN©26",
+  /** Nav monogram, with a two-digit year. The copyright sign is intentional. */
+  monogram: (year: number) => `KN©${String(year).slice(-2)}`,
   role: "Software Engineer & AI Builder",
   discipline: "WEB, MOBILE & DESKTOP DEVELOPER — ENTERPRISE & AI",
   description:
     "Kavinda Nimalaka is a full-stack software engineer in Colombo, Sri Lanka, building enterprise systems in Java and Spring Boot and AI products with React and LLM pipelines.",
-  email: "kavindanimalaka97@gmail.com",
-  year: 2026,
+  email: "kavinda@kavindanimalaka.com",
 
   location: {
     city: "Colombo",
@@ -64,8 +63,8 @@ export const siteConfig = {
   },
 
   credits: {
-    copyright: "© 2026 KAVINDA NIMALAKA",
-    // origin: "DESIGNED & BUILT IN SRI LANKA",
+    /** Pair with `useCurrentYear()` so the year never goes stale. */
+    copyright: (year: number) => `© ${year} KAVINDA NIMALAKA`,
   },
 } as const;
 

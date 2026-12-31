@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from "@playwright/test";
 
-import { disciplines } from "../src/content/disciplines";
+import { beyond } from "../src/content/copy";
 import { projects } from "../src/content/projects";
 import { stackRows } from "../src/content/stack";
 
@@ -138,13 +138,6 @@ test.describe("design fidelity", () => {
       ["color"],
     );
     expect(summary["color"]).toBe("rgb(165, 162, 154)"); // --color-muted-strong
-
-    // Dim-strong on discipline body copy.
-    const disciplineBody = await computed(
-      page.locator("#beyond p.text-dim-strong").first(),
-      ["color"],
-    );
-    expect(disciplineBody["color"]).toBe("rgb(63, 61, 56)"); // --color-dim-strong
   });
 
   // -------------------------------------------------------------------------
@@ -196,19 +189,6 @@ test.describe("design fidelity", () => {
     expectPx(summary["font-size"], 15.36);
     expectPx(summary["line-height"], 24.576, 1);
 
-    // Beyond headline — three lines. clamp(52,9vw,160) -> 9vw of 1280 =
-    // 115.2px; lh 0.9.
-    const beyondLines = page.locator("#beyond h2 span.text-display-beyond");
-    await expect(beyondLines).toHaveCount(3);
-    for (let i = 0; i < 3; i++) {
-      const style = await computed(beyondLines.nth(i), [
-        "font-size",
-        "line-height",
-      ]);
-      expectPx(style["font-size"], 115.2);
-      expectPx(style["line-height"], 103.68, 1);
-    }
-
     // "LET'S TALK". clamp(58,13.5vw,230) -> 13.5vw of 1280 = 172.8px; lh 0.95.
     const talk = await computed(
       page.locator("#contact span.text-display-talk").first(),
@@ -217,15 +197,15 @@ test.describe("design fidelity", () => {
     expectPx(talk["font-size"], 172.8);
     expectPx(talk["line-height"], 164.16, 1);
 
-    // A discipline heading. clamp(36,3.2vw,56) -> 3.2vw of 1280 = 40.96px.
+    // Beyond Code headline. clamp(36,3.2vw,56) -> 3.2vw of 1280 = 40.96px.
     // Deliberately `normal`, not a ratio (ARCHITECTURE.md's Anton-metrics fix)
     // — a ratio here would be a regression, not an improvement.
-    const disciplineHeading = await computed(page.locator("#beyond h3").first(), [
+    const beyondHeading = await computed(page.locator("#beyond h2"), [
       "font-size",
       "line-height",
     ]);
-    expectPx(disciplineHeading["font-size"], 40.96);
-    expect(disciplineHeading["line-height"]).toBe("normal");
+    expectPx(beyondHeading["font-size"], 40.96);
+    expect(beyondHeading["line-height"]).toBe("normal");
 
     // Both marquee sizes. sm: clamp(44,6.5vw,110) -> 6.5vw of 1280 = 83.2px,
     // lh 1.1. lg: clamp(64,10vw,180) -> 10vw of 1280 = 128px, lh 1.05.
@@ -343,7 +323,7 @@ test.describe("design fidelity", () => {
   // 6 & 7. Box model
   // -------------------------------------------------------------------------
 
-  test("box model: hero is exactly one viewport, discipline card is exactly 420px", async ({
+  test("box model: hero is exactly one viewport", async ({
     page,
   }) => {
     // Hero: `min-height:100svh` in border-box. At an 800px viewport with no
@@ -354,13 +334,6 @@ test.describe("design fidelity", () => {
     expect(hero).not.toBeNull();
     expect(hero!.height).toBeGreaterThanOrEqual(799);
     expect(hero!.height).toBeLessThanOrEqual(801);
-
-    // Discipline card: `min-height:420px` + `p-7` (28px) in border-box, so
-    // the total is exactly 420px, not the content-box-derived 476px.
-    const card = await page.locator("#beyond article").first().boundingBox();
-    expect(card).not.toBeNull();
-    expect(card!.height).toBeGreaterThanOrEqual(419);
-    expect(card!.height).toBeLessThanOrEqual(421);
 
     // Sticky work cards: `position:sticky; top:0`, one viewport tall.
     const firstCard = page.locator("#work article").first();
@@ -377,7 +350,7 @@ test.describe("design fidelity", () => {
   // 8. Geometry
   // -------------------------------------------------------------------------
 
-  test("geometry: tech tag, social pill, gutter and discipline card padding", async ({
+  test("geometry: tech tag, social pill and gutter", async ({
     page,
   }) => {
     // Tech tag: 7px/12px (`py-[7px] px-3`).
@@ -412,18 +385,6 @@ test.describe("design fidelity", () => {
     ]);
     expect(about["padding-left"]).toBe("24px");
     expect(about["padding-right"]).toBe("24px");
-
-    // Discipline card: 28px on every side (`p-7`).
-    const card = await computed(page.locator("#beyond article").first(), [
-      "padding-top",
-      "padding-bottom",
-      "padding-left",
-      "padding-right",
-    ]);
-    expect(card["padding-top"]).toBe("28px");
-    expect(card["padding-bottom"]).toBe("28px");
-    expect(card["padding-left"]).toBe("28px");
-    expect(card["padding-right"]).toBe("28px");
   });
 
   // -------------------------------------------------------------------------
@@ -442,11 +403,13 @@ test.describe("design fidelity", () => {
       await expect(work).toContainText(project.title);
     }
 
-    // Discipline titles.
-    const beyond = page.locator("#beyond");
-    for (const discipline of disciplines) {
-      await expect(beyond).toContainText(discipline.title);
-    }
+    // Beyond Code's background note.
+    const beyondSection = page.locator("#beyond");
+    await expect(beyondSection).toContainText(beyond.headline);
+    await expect(beyondSection).toContainText(
+      beyond.body.map((segment) => segment.text).join(""),
+    );
+    await expect(beyondSection.locator("mark")).toHaveText(["Wushu", "wrestling", "violin"]);
 
     // Both stack marquee rows' items.
     const stack = page.locator("#stack");

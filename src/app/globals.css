@@ -20,11 +20,10 @@
   --color-live: #3ddc84; /* availability dot + telemetry green */
 
   /* Greys, dark-on-light and light-on-dark. `muted`/`muted-strong` sit on
-     ink; `dim`/`dim-strong` sit on bone. */
+     ink; `dim` sits on bone. */
   --color-muted: #8a877f;
   --color-muted-strong: #a5a29a;
   --color-dim: #55524b;
-  --color-dim-strong: #3f3d38;
 
   /* --- Typefaces ---------------------------------------------------------
      Font family variables are injected by next/font in the root layout. */
@@ -56,8 +55,6 @@
   --text-display-section--line-height: 0.9;
   --text-display-project: clamp(48px, 8.5vw, 150px);
   --text-display-project--line-height: 0.92;
-  --text-display-beyond: clamp(52px, 9vw, 160px);
-  --text-display-beyond--line-height: 0.9;
   --text-display-talk: clamp(58px, 13.5vw, 230px);
   --text-display-talk--line-height: 0.95;
   --text-display-card: clamp(36px, 3.2vw, 56px);
@@ -99,10 +96,6 @@
      `src/lib/motion`. */
   --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
   --animate-blink: blink 1.1s steps(1) infinite;
-  --animate-string: string-bow 1s ease-in-out infinite;
-  --animate-trace: trace 3.2s cubic-bezier(0.65, 0, 0.35, 1) 0.3s infinite;
-  --animate-grapple-a: grapple-a 2.4s ease-in-out infinite;
-  --animate-grapple-b: grapple-b 2.4s ease-in-out infinite;
 
   @keyframes pulse-dot {
     0%,
@@ -124,60 +117,6 @@
     50%,
     100% {
       opacity: 0;
-    }
-  }
-
-  /* Violin strings: each bar is scaled from its own base height. */
-  @keyframes string-bow {
-    0%,
-    100% {
-      transform: scaleY(0.22);
-    }
-    50% {
-      transform: scaleY(1);
-    }
-  }
-
-  /* Wushu arc: a stroke that draws itself, holds, then exits. */
-  @keyframes trace {
-    0% {
-      stroke-dashoffset: 400;
-    }
-    45% {
-      stroke-dashoffset: 0;
-    }
-    70% {
-      stroke-dashoffset: 0;
-    }
-    100% {
-      stroke-dashoffset: -400;
-    }
-  }
-
-  /* Wrestling: two shapes clash at centre and recoil. */
-  @keyframes grapple-a {
-    0%,
-    100% {
-      transform: translate(-30px, 0) rotate(0deg) scale(1, 1);
-    }
-    42% {
-      transform: translate(8px, 0) rotate(16deg) scale(0.8, 1.18);
-    }
-    55% {
-      transform: translate(4px, 0) rotate(10deg) scale(0.92, 1.06);
-    }
-  }
-
-  @keyframes grapple-b {
-    0%,
-    100% {
-      transform: translate(30px, 0) rotate(0deg) scale(1, 1);
-    }
-    42% {
-      transform: translate(-8px, 0) rotate(-16deg) scale(0.8, 1.18);
-    }
-    55% {
-      transform: translate(-4px, 0) rotate(-10deg) scale(0.92, 1.06);
     }
   }
 }
@@ -206,20 +145,6 @@
 
 @utility tracking-chrome {
   letter-spacing: 0.08em;
-}
-
-/* Wipe-up fill shared by the "LET'S TALK" link and the discipline cards.
-   Pair with `hover:fill-up-active` (or drive it from state). */
-@utility fill-up {
-  background-image: linear-gradient(var(--color-accent), var(--color-accent));
-  background-repeat: no-repeat;
-  background-size: 100% 0%;
-  background-position: 0 100%;
-  transition: background-size 0.5s var(--ease-in-out-quart);
-}
-
-@utility fill-up-active {
-  background-size: 100% 100%;
 }
 
 /* ==========================================================================

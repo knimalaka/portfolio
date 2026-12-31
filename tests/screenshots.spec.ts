@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 /**
  * Visual capture, not assertion.
  *
- * Deliberately viewport-sized rather than full-page: the work section is three
+ * Deliberately viewport-sized rather than full-page: the work section is five
  * stacked `position: sticky` cards and the navigation is fixed, and full-page
  * capture resolves both at their final scroll position, which is not what a
  * visitor ever sees.
